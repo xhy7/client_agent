@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const db = require('../utils/db');
-
+const chatRoutes = require('./chat');
 // Knowledge base routes
 router.get('/knowledge-base', (req, res) => {
   // Get all knowledge base entries
@@ -25,6 +25,7 @@ router.post('/smart-answer', (req, res) => {
 });
 
 // Customer service routes
+router.use('/chat', chatRoutes);
 router.post('/conversation', (req, res) => {
   // Create new conversation
 });
